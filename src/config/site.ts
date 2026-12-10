@@ -24,11 +24,11 @@ export type SiteConfig = {
 };
 
 export const site: SiteConfig = {
-  name: "Review Agent",
-  title: "Google Review Software for Local Businesses | Review Agent",
+  name: "ReviewBoost",
+  title: "Google Review Software for Local Businesses | ReviewBoost",
   description:
     "Get more 5-star Google reviews, catch unhappy customers early and reply to every review in your voice. Policy-safe. Book a 15-minute demo.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.reviewagent.example",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.reviewboost.example",
   lang: "en",
   locale: "en_US",
   contact: {
@@ -45,6 +45,6 @@ export const site: SiteConfig = {
     { label: "Pricing", href: "/#pricing" },
     { label: "FAQ", href: "/#faq" },
   ],
-  cta: { label: "Book a demo", href: "mailto:hello@reviewagent.example?subject=Demo%20request" },
+  cta: { label: "Book a demo", href: "mailto:hello@reviewboost.example?subject=Demo%20request" },
   routes: ["/"],
 };

@@ -161,7 +161,7 @@ const agent = [
 
 /**
  * HERO / Framer-grade product hero (dark).
- * Calm left-aligned headline, then a large, real-looking Review Agent app: sidebar, review inbox with a reply
+ * Calm left-aligned headline, then a large, real-looking ReviewBoost app: sidebar, review inbox with a reply
  * editor, and the AI agent panel streaming its work. Everything inside is labelled example data.
  * Motion: the window rises out of a soft 3D tilt; rows slide in; the agent's steps tick in one by one and the
  * reply types itself; scrolling flattens the tilt and scales the window up slightly.

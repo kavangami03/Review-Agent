@@ -8,7 +8,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-## Project conventions (Review Agent)
+## Project conventions (ReviewBoost)
 
 Scaffolded with kavan-setup-nextjs. Follow these rules for every change.
 

@@ -124,7 +124,7 @@ export function Footer() {
           data-in="up"
           className="@container mt-[clamp(1rem,2.5vw,2.5rem)] select-none"
         >
-          <Logo className="flex text-[16.4cqw]" />
+          <Logo className="flex text-[15.8cqw]" />
           <span className="mt-[clamp(0.75rem,1.5vw,1.5rem)] grid h-2 grid-cols-4">
             <span className="bg-g-blue" />
             <span className="bg-g-red" />

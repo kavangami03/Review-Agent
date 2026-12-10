@@ -1,4 +1,4 @@
-# Review Agent
+# ReviewBoost
 
 Next.js website scaffolded with **kavan-setup-nextjs** on 2026.
 

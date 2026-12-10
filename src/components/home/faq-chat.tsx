@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUp, Plus } from "lucide-react";
-import { LogoA } from "@/components/layout/logo";
+import { LogoMark } from "@/components/layout/logo";
 import { Button } from "@/components/ui/button";
 import { faq } from "@/content/faq";
 import { demoHref } from "@/content/home";
@@ -15,14 +15,14 @@ const EDGE = ["border-g-blue", "border-g-red", "border-g-yellow", "border-g-gree
 const STEP = 9000;
 const THINK = 1100;
 
-/** The help agent's avatar: the brand's blue star A on a white tile. */
+/** The help avatar: the brand's blue star B on a white tile. */
 function Mark({ className }: { className?: string }) {
   return (
     <span
       aria-hidden
       className={cn("grid shrink-0 place-items-center bg-white ring-1 ring-line", className)}
     >
-      <LogoA className="w-[68%]" />
+      <LogoMark className="w-[58%]" />
     </span>
   );
 }
@@ -154,7 +154,7 @@ export function FaqChat() {
               <Mark className="size-8" />
               <span className="min-w-0 flex-1">
                 <span className="block text-[0.9375rem] font-semibold text-ink">
-                  Review Agent help
+                  ReviewBoost help
                 </span>
                 <span className="flex items-center gap-1.5 text-[0.75rem] text-muted">
                   <span className="size-2 rounded-full bg-success" /> Online

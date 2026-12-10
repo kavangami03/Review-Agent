@@ -31,7 +31,7 @@
 }
 
 /* ==========================================================================
-   Review Agent: design tokens
+   ReviewBoost: design tokens
    One source of truth. Change brand values HERE; components only use the
    semantic roles (canvas, surface, ink, copy, muted, line, primary…), so a
    re-brand is a token edit, not a component hunt.
@@ -877,6 +877,49 @@
     transform: translateY(0);
   }
 }
+/* The wordmark keeps one optical size at every font size (the brand GIF shape), so the giant footer
+   wordmark has the same proportions as the header logo and its cqw size fits exactly. */
+.logo {
+  font-variation-settings: "opsz" 22;
+}
+
+/* The i dot hops (squash, jump, land) just before the wave starts, as in the brand GIF. */
+@keyframes logo-dot {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  12% {
+    transform: translateY(0.02em) scale(1.12, 0.86);
+  }
+  42% {
+    transform: translateY(-0.34em) scale(0.94, 1.08);
+  }
+  70% {
+    transform: translateY(0) scale(1.14, 0.86);
+  }
+  84% {
+    transform: translateY(-0.05em) scale(1);
+  }
+}
+@keyframes logo-dot-b {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  12% {
+    transform: translateY(0.02em) scale(1.12, 0.86);
+  }
+  42% {
+    transform: translateY(-0.34em) scale(0.94, 1.08);
+  }
+  70% {
+    transform: translateY(0) scale(1.14, 0.86);
+  }
+  84% {
+    transform: translateY(-0.05em) scale(1);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .logo-fill {
     animation: logo-fill 3.2s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--logo-d, 0s) * 0.5) 1 both;
@@ -884,6 +927,11 @@
   .logo-fill-in {
     animation: logo-fill-in 3.2s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--logo-d, 0s) * 0.5) 1 both;
   }
+  .logo-dot {
+    transform-origin: 50% 100%;
+    animation: logo-dot 0.9s cubic-bezier(0.33, 0, 0.25, 1) 0.1s 1 both;
+  }
+  .logo-still .logo-dot,
   .logo-still .logo-fill,
   .logo-still .logo-fill-in {
     animation: none;
@@ -895,5 +943,9 @@
   :is(a, button, .logo):hover .logo .logo-fill-in,
   .logo:hover .logo-fill-in {
     animation-name: logo-fill-in-b;
+  }
+  :is(a, button, .logo):hover .logo .logo-dot,
+  .logo:hover .logo-dot {
+    animation-name: logo-dot-b;
   }
 }

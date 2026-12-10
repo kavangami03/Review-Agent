@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const demo = (plan: string) =>
-  `mailto:hello@reviewagent.example?subject=${encodeURIComponent(`${plan} plan`)}`;
+  `mailto:hello@reviewboost.example?subject=${encodeURIComponent(`${plan} plan`)}`;
 
 const PLANS = [
   {

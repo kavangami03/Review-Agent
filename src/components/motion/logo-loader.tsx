@@ -69,6 +69,19 @@ export function LogoLoader() {
           { scaleX: 0 },
           { scaleX: 1, duration: fill / 4, ease: "none", stagger: fill / 4 },
           0.1,
+        )
+        // the i's dot hops as its letter fills (4th glyph), as in the brand GIF
+        .to(
+          q(".logo-dot"),
+          {
+            transformOrigin: "50% 100%",
+            keyframes: [
+              { yPercent: -190, scaleX: 0.94, scaleY: 1.08, duration: 0.26, ease: "power2.out" },
+              { yPercent: 0, scaleX: 1.14, scaleY: 0.86, duration: 0.2, ease: "power2.in" },
+              { scaleX: 1, scaleY: 1, duration: 0.16, ease: "power1.out" },
+            ],
+          },
+          0.1 + 3 * each + 0.12,
         );
 
       // flight: measured when it starts, so it lands exactly on the header logo at any width
