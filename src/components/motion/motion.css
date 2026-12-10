@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Motion: shared styles (imported once from globals.css)
+   ========================================================================== */
+
+/* Loader overlay: visible in the server HTML, removed by JS; failsafe after 4 s. */
+.kga-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  animation: kga-loader-failsafe 0.4s ease 4s forwards;
+}
+@keyframes kga-loader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Logo intro: the letters start empty (pale) on the server-rendered first frame */
+.kga-logo-loader .logo-fill {
+  transform: translateY(100%);
+}
+.kga-logo-loader .logo-fill-in {
+  transform: translateY(-100%);
+}
+
+/* Repeat views in the same tab: the inline script in the layout sets this before first paint */
+html[data-intro="seen"] .kga-loader {
+  display: none !important;
+}
+
+/* Reduced motion: never show the intro */
+@media (prefers-reduced-motion: reduce) {
+  .kga-loader {
+    display: none !important;
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "name": "Review Agent",
+  "source": "manual",
+  "primary": "#17453b",
+  "accent": "#e9a23b",
+  "neutral": "warm",
+  "brand": {
+    "50": "#f3f8f6",
+    "100": "#e3eeea",
+    "200": "#cadfd7",
+    "300": "#accbbf",
+    "400": "#88b0a3",
+    "500": "#699687",
+    "600": "#537d71",
+    "700": "#41655b",
+    "800": "#314f47",
+    "900": "#17453b",
+    "950": "#152723"
+  },
+  "brandAnchor": 900,
+  "accentRamp": {
+    "50": "#fef5eb",
+    "100": "#fae8d1",
+    "200": "#f4d3aa",
+    "300": "#eab979",
+    "400": "#e9a23b",
+    "500": "#be7a00",
+    "600": "#9f6400",
+    "700": "#815000",
+    "800": "#663d00",
+    "900": "#4f2e00",
+    "950": "#351c00"
+  },
+  "gray": {
+    "50": "#fbfaf8",
+    "100": "#f2f0ed",
+    "200": "#e3e1dd",
+    "300": "#cdcac5",
+    "400": "#a5a19c",
+    "500": "#78746e",
+    "600": "#5e5a55",
+    "700": "#48443f",
+    "800": "#302d29",
+    "900": "#1e1b18",
+    "950": "#0f0d0a"
+  },
+  "roles": {
+    "canvas": "#faf7f0",
+    "surface": "#ffffff",
+    "surface-2": "#f2f0ed",
+    "ink": "#0f0d0a",
+    "copy": "#48443f",
+    "muted": "#5e5a55",
+    "line": "#e3e1dd",
+    "line-strong": "#cdcac5",
+    "primary": "#17453b",
+    "primary-hover": "#152723",
+    "on-primary": "#ffffff",
+    "primary-soft": "#f3f8f6",
+    "primary-ink": "#41655b",
+    "link": "#17453b",
+    "ring": "#699687",
+    "accent": "#e9a23b",
+    "on-accent": "#0f0d0a",
+    "accent-soft": "#fef5eb",
+    "accent-ink": "#815000",
+    "success": "#1f7a4d",
+    "warning": "#a15c07",
+    "danger": "#b42318"
+  },
+  "dark": {
+    "canvas": "#0f0d0a",
+    "surface": "#1e1b18",
+    "surface-2": "#302d29",
+    "ink": "#ffffff",
+    "copy": "#e3e1dd",
+    "muted": "#a5a19c",
+    "line": "#302d29",
+    "line-strong": "#48443f",
+    "link": "#accbbf"
+  },
+  "checks": [
+    {
+      "label": "ink on canvas",
+      "fg": "#0f0d0a",
+      "bg": "#faf7f0",
+      "wcag": 18.14,
+      "apca": 101,
+      "min": 7,
+      "pass": true
+    },
+    {
+      "label": "copy on canvas",
+      "fg": "#48443f",
+      "bg": "#faf7f0",
+      "wcag": 9.03,
+      "apca": 88,
+      "min": 7,
+      "pass": true
+    },
+    {
+      "label": "muted on canvas",
+      "fg": "#5e5a55",
+      "bg": "#faf7f0",
+      "wcag": 6.39,
+      "apca": 79,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "label": "copy on surface",
+      "fg": "#48443f",
+      "bg": "#ffffff",
+      "wcag": 9.66,
+      "apca": 92,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "label": "on-primary on primary",
+      "fg": "#ffffff",
+      "bg": "#17453b",
+      "wcag": 10.76,
+      "apca": -99,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "label": "link on canvas",
+      "fg": "#17453b",
+      "bg": "#faf7f0",
+      "wcag": 10.06,
+      "apca": 90,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "label": "primary-ink on primary-soft",
+      "fg": "#41655b",
+      "bg": "#f3f8f6",
+      "wcag": 6.04,
+      "apca": 77,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "label": "on-accent on accent",
+      "fg": "#0f0d0a",
+      "bg": "#e9a23b",
+      "wcag": 8.96,
+      "apca": 61,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "label": "accent-ink on accent-soft",
+      "fg": "#815000",
+      "bg": "#fef5eb",
+      "wcag": 6.32,
+      "apca": 78,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "label": "dark: copy on canvas",
+      "fg": "#e3e1dd",
+      "bg": "#0f0d0a",
+      "wcag": 14.86,
+      "apca": -88,
+      "min": 7,
+      "pass": true
+    },
+    {
+      "label": "dark: link on canvas",
+      "fg": "#accbbf",
+      "bg": "#0f0d0a",
+      "wcag": 11.13,
+      "apca": -71,
+      "min": 4.5,
+      "pass": true
+    }
+  ],
+  "aiLook": [],
+  "fonts": null
+}

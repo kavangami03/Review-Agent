@@ -1,0 +1,899 @@
+@import "tailwindcss";
+@import "../components/motion/motion.css";
+@import "lenis/dist/lenis.css";
+
+/* Size-matched fallback fonts, shown until the web fonts load (display: swap). The overrides are measured
+   from the Google Sans files with Next's own fallback-metrics routine, so the swap causes no layout shift.
+   Next cannot generate these for Google Sans itself; each font names its fallback in src/lib/fonts.ts. */
+@font-face {
+  font-family: "Google Sans Fallback";
+  src: local("Arial");
+  ascent-override: 95.12%;
+  descent-override: 28.16%;
+  line-gap-override: 0%;
+  size-adjust: 101.55%;
+}
+@font-face {
+  font-family: "Google Sans Flex Fallback";
+  src: local("Arial");
+  ascent-override: 94.61%;
+  descent-override: 28.01%;
+  line-gap-override: 0%;
+  size-adjust: 102.1%;
+}
+@font-face {
+  font-family: "Google Sans Code Fallback";
+  src: local("Courier New");
+  ascent-override: 96.6%;
+  descent-override: 28.6%;
+  line-gap-override: 0%;
+  size-adjust: 100%;
+}
+
+/* ==========================================================================
+   Review Agent: design tokens
+   One source of truth. Change brand values HERE; components only use the
+   semantic roles (canvas, surface, ink, copy, muted, line, primary…), so a
+   re-brand is a token edit, not a component hunt.
+   Light theme with a Google-inspired four-colour accent set (blue, red, yellow, green), tuned so it
+   feels familiar without copying Google. Brand blue stays close to the client's #337AFA.
+   ========================================================================== */
+
+/* Colours are "static" so every token exists as a CSS variable at runtime
+   (usable from inline styles, GSAP and the styleguide), even if unused in classes. */
+@theme static {
+  /* Brand ramp (exact brand colour at 500) */
+  --color-brand-50: #f2f7ff;
+  --color-brand-100: #dfecff;
+  --color-brand-200: #c2dbff;
+  --color-brand-300: #9ec4ff;
+  --color-brand-400: #6fa6ff;
+  --color-brand-500: #337afa;
+  --color-brand-600: #2b6ae2;
+  --color-brand-700: #2154bb;
+  --color-brand-800: #1a4095;
+  --color-brand-900: #143075;
+  --color-brand-950: #0a1d51;
+
+  /* Accent ramp (exact accent at 950); use on ≤10% of the page */
+  --color-accent-50: #f6f7f8;
+  --color-accent-100: #eaebed;
+  --color-accent-200: #d8d9dd;
+  --color-accent-300: #c0c2c8;
+  --color-accent-400: #a3a6ad;
+  --color-accent-500: #888a92;
+  --color-accent-600: #70737a;
+  --color-accent-700: #5a5c62;
+  --color-accent-800: #46474c;
+  --color-accent-900: #35363a;
+  --color-accent-950: #22242a;
+
+  /* Neutrals (cool) */
+  --color-gray-50: #f9fafc;
+  --color-gray-100: #eef0f3;
+  --color-gray-200: #dee2e5;
+  --color-gray-300: #c7cbcf;
+  --color-gray-400: #9da2a7;
+  --color-gray-500: #70757a;
+  --color-gray-600: #575b60;
+  --color-gray-700: #41454a;
+  --color-gray-800: #2b2e32;
+  --color-gray-900: #191c1f;
+  --color-gray-950: #0b0e10;
+
+  /* Google-inspired four colours: close to Google's logo hues (so it feels familiar) but tuned,
+     not copied. Use the plain ones for decoration (dots, stars, comets, glows); use the -ink ones
+     for text and the -soft ones for tinted backgrounds. */
+  --color-g-blue: #3b7df2;
+  --color-g-red: #e5483a;
+  --color-g-yellow: #f7b708;
+  --color-g-green: #2e9e55;
+  --color-g-blue-soft: #e9f1fe;
+  --color-g-red-soft: #fdecea;
+  --color-g-yellow-soft: #fef6de;
+  --color-g-green-soft: #e7f5ec;
+
+  /* Semantic roles: use these in components (light theme, WCAG checked on white) */
+  --color-canvas: #ffffff;
+  --color-canvas-end: #f7f9fc; /* right edge of the page wash */
+  --color-surface: #ffffff;
+  --color-surface-2: #f2f4f7;
+  --color-ink: #1b1e23; /* 16.7:1 on white */
+  --color-navy: #000c30;
+  --color-charcoal: #22242a;
+  --color-star: #f7b708; /* rating star (decorative; always shown next to the number) */
+  --color-copy: #42464d; /* 9.5:1 on white */
+  --color-muted: #5f646b; /* 6.0:1 on white, 5.4:1 on surface-2 */
+  --color-line: #e3e6eb;
+  --color-line-strong: #cfd4db;
+  --color-primary: #2a66d9; /* 5.3:1 with white text */
+  --color-primary-hover: #2253ba; /* 7.0:1 with white text */
+  --color-on-primary: #ffffff;
+  --color-primary-soft: #e9f1fe;
+  --color-primary-ink: #2458c4; /* 6.4:1 on white, 5.7:1 on primary-soft */
+  --color-link: #2458c4;
+  --color-ring: #3b7df2;
+  --color-accent: #22242a;
+  --color-on-accent: #ffffff;
+  --color-accent-soft: #f6f7f8;
+  --color-accent-ink: #5a5c62;
+  --color-success: #1a7640; /* 4.9:1 on success-soft */
+  --color-warning: #8a5f00; /* 5.2:1 on warning-soft */
+  --color-danger: #c53a2d; /* 4.6:1 on danger-soft */
+  --color-eyebrow: #5f646b;
+  --color-success-soft: #e7f5ec;
+  --color-danger-soft: #fdecea;
+  --color-warning-soft: #fef6de;
+}
+
+@theme {
+  /* ---------- Fonts (next/font variables are set on <html> in layout.tsx) ---------- */
+  --font-sans: var(--font-sans-src), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-src), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-src), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ---------- Fluid type scale ----------
+     Each size hits the design value at 1920 and a readable minimum at 320.
+     Re-tune with: node ~/.claude/skills/kavan-responsive-skill/scripts/type-scale.mjs --min <px> --max <px>
+     Utilities: text-display, text-h1 … text-h6, text-lead, text-body, text-small, text-caption, text-label */
+  --text-display: clamp(2.5rem, 1.9rem + 3vw, 5.5rem); /* 40px @320 → 88px @1920 */
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.035em;
+  --text-h1: clamp(2.125rem, 1.65rem + 2.375vw, 4.5rem); /* 34px @320 → 72px @1920 */
+  --text-h1--line-height: 1.06;
+  --text-h1--letter-spacing: -0.045em;
+  --text-h2: clamp(
+    2rem,
+    1.3rem + 2.2vw,
+    3.25rem
+  ); /* 32px @320 → 52px @1920: one step under the 64px hero H1 */
+  --text-h2--line-height: 1.06;
+  --text-h2--letter-spacing: -0.035em;
+  --text-h3: clamp(1.375rem, 1.15rem + 1.125vw, 2.5rem); /* 22px @320 → 40px @1920 */
+  --text-h3--line-height: 1.18;
+  --text-h3--letter-spacing: -0.03em;
+  --text-h4: clamp(1.25rem, 1.125rem + 0.625vw, 1.875rem); /* 20px @320 → 30px @1920 */
+  --text-h4--line-height: 1.25;
+  --text-h4--letter-spacing: -0.015em;
+  --text-h5: clamp(1.125rem, 1.05rem + 0.375vw, 1.5rem); /* 18px @320 → 24px @1920 */
+  --text-h5--line-height: 1.3;
+  --text-h5--letter-spacing: -0.01em;
+  --text-h6: clamp(1rem, 0.95rem + 0.25vw, 1.25rem); /* 16px @320 → 20px @1920 */
+  --text-h6--line-height: 1.35;
+  --text-h6--letter-spacing: 0;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3125vw, 1.375rem); /* 17px @320 → 22px @1920 */
+  --text-lead--line-height: 1.55;
+  --text-lead--letter-spacing: -0.005em;
+  --text-body: clamp(1rem, 0.975rem + 0.125vw, 1.125rem); /* 16px @320 → 18px @1920 */
+  --text-body--line-height: 1.65;
+  --text-body--letter-spacing: 0;
+  --text-small: clamp(0.875rem, 0.8625rem + 0.0625vw, 0.9375rem); /* 14px @320 → 15px @1920 */
+  --text-small--line-height: 1.55;
+  --text-small--letter-spacing: 0;
+  --text-caption: clamp(0.75rem, 0.7375rem + 0.0625vw, 0.8125rem); /* 12px @320 → 13px @1920 */
+  --text-caption--line-height: 1.45;
+  --text-caption--letter-spacing: 0.01em;
+  --text-label: clamp(0.75rem, 0.725rem + 0.125vw, 0.875rem); /* 12px @320 → 14px @1920 */
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.14em;
+
+  /* ---------- Spacing (fluid) → py-section, px-gutter, gap-stack, gap-grid, h-header … ---------- */
+  --spacing-section: clamp(3.5rem, 2.6rem + 4vw, 6.5rem); /* 56→104px */
+  --spacing-section-sm: clamp(3rem, 2.4rem + 3vw, 6rem); /* 48→96px */
+  --spacing-gutter: clamp(1rem, 0.7rem + 1.5vw, 2.5rem); /* 16→40px */
+  --spacing-stack: clamp(1.5rem, 1.2rem + 1.5vw, 3rem); /* 24→48px */
+  --spacing-grid: clamp(1rem, 0.8rem + 1vw, 2rem); /* 16→32px */
+  --spacing-header: 4.5rem;
+
+  /* ---------- Containers → max-w-site, max-w-narrow ---------- */
+  --container-site: 90rem; /* 1440px content width */
+  --container-narrow: 60rem;
+
+  /* ---------- Breakpoints: kavan desktop-first system (base design = 1920) ----------
+     Use max-* variants only:  max-bp1200:hidden  =  @media (max-width: 1199px)
+     Default sm/md/lg/xl/2xl are removed on purpose so the system stays consistent. */
+  --breakpoint-*: initial;
+  --breakpoint-bp1800: 1800px; /* max-bp1800: ≤1799, check 1792 */
+  --breakpoint-bp1700: 1700px; /* max-bp1700: ≤1699, check 1680 */
+  --breakpoint-bp1680: 1680px; /* max-bp1680: ≤1679, check 1600 */
+  --breakpoint-bp1600: 1600px; /* max-bp1600: ≤1599, check 1536 */
+  --breakpoint-bp1500: 1500px; /* max-bp1500: ≤1499, check 1440 */
+  --breakpoint-bp1400: 1400px; /* max-bp1400: ≤1399, check 1366 */
+  --breakpoint-bp1300: 1300px; /* max-bp1300: ≤1299, check 1280 */
+  --breakpoint-bp1200: 1200px; /* max-bp1200: ≤1199, check 1024 */
+  --breakpoint-bp1024: 1024px; /* max-bp1024: ≤1023, check 992 */
+  --breakpoint-bp992: 992px; /* max-bp992: ≤991, check 801 */
+  --breakpoint-bp801: 801px; /* max-bp801: ≤800, check 768 */
+  --breakpoint-bp768: 768px; /* max-bp768: ≤767, check 576 */
+  --breakpoint-bp576: 576px; /* max-bp576: ≤575, check 481 */
+  --breakpoint-bp481: 481px; /* max-bp481: ≤480, check 390 */
+  --breakpoint-bp390: 390px; /* max-bp390: ≤389, check 375 */
+  --breakpoint-bp375: 375px; /* max-bp375: ≤374, check 320 */
+
+  /* ---------- Shape & depth ----------
+     The design is square: no border radius anywhere. Only true circles stay round (status/tap dots,
+     the round table sticker, blurred glows) and the phone mockup's device body. */
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.04), 0 24px 48px -20px rgb(0 0 0 / 0.28);
+
+  /* ---------- Motion (same curves as lib/gsap.ts and lib/motion.ts) ---------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-circ: cubic-bezier(0.85, 0, 0.15, 1);
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-border-comet: border-comet 9s linear infinite;
+
+  @keyframes border-comet {
+    from {
+      offset-distance: 0%;
+    }
+    to {
+      offset-distance: 100%;
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* ==========================================================================
+   Base: sensible defaults that prevent overflow, broken words and iOS zoom
+   ========================================================================== */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--spacing-header) + 1rem);
+    color-scheme: light;
+  }
+
+  body {
+    min-width: 320px;
+    overflow-x: clip; /* safety net only. Never overflow-x: hidden (it breaks sticky) */
+    background: var(--color-canvas);
+    /* The one purposeful gradient: a barely-there cool wash across the page (client spec) */
+    background-image: linear-gradient(90deg, var(--color-canvas) 0%, var(--color-canvas-end) 100%);
+    color: var(--color-copy);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-ink);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  h1 {
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--text-h1--letter-spacing);
+  }
+  h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+  }
+  h3 {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+  }
+  h4 {
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+  }
+  h5 {
+    font-size: var(--text-h5);
+    line-height: var(--text-h5--line-height);
+  }
+  h6 {
+    font-size: var(--text-h6);
+    line-height: var(--text-h6--line-height);
+  }
+
+  p,
+  li,
+  dd,
+  blockquote,
+  figcaption {
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em); /* no iOS focus zoom */
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-brand-200);
+    color: var(--color-gray-950);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Common classes (Tailwind @utility → work with every variant: hover:, max-bp768: …)
+   ========================================================================== */
+
+/* Layout */
+@utility container-site {
+  width: min(100% - 2 * var(--spacing-gutter), var(--container-site));
+  margin-inline: auto;
+}
+@utility container-narrow {
+  width: min(100% - 2 * var(--spacing-gutter), var(--container-narrow));
+  margin-inline: auto;
+}
+@utility section {
+  padding-block: var(--spacing-section);
+}
+@utility section-sm {
+  padding-block: var(--spacing-section-sm);
+}
+
+/* Typography: visual style independent of the heading level (SEO structure stays correct) */
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--text-display--letter-spacing);
+  font-weight: 700;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  line-height: var(--text-h1--line-height);
+  letter-spacing: var(--text-h1--letter-spacing);
+  font-weight: 600;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
+  font-weight: 600;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  letter-spacing: var(--text-h3--letter-spacing);
+  font-weight: 600;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+@utility type-h4 {
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  line-height: var(--text-h4--line-height);
+  letter-spacing: var(--text-h4--letter-spacing);
+  font-weight: 650;
+  color: var(--color-ink);
+}
+@utility type-lead {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  color: var(--color-copy);
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+@utility type-body {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  color: var(--color-copy);
+}
+@utility type-small {
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+  color: var(--color-muted);
+}
+@utility type-eyebrow {
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-eyebrow);
+}
+
+/* Rich text (CMS / markdown / legal pages): wrap the HTML in .prose-site */
+@utility prose-site {
+  max-width: 70ch;
+  color: var(--color-copy);
+  & > * + * {
+    margin-top: 1.1em;
+  }
+  & h2 {
+    margin-top: 2em;
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+  }
+  & h3 {
+    margin-top: 1.6em;
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+  }
+  & a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  & ul {
+    list-style: disc;
+    padding-left: 1.25em;
+  }
+  & ol {
+    list-style: decimal;
+    padding-left: 1.25em;
+  }
+  & li + li {
+    margin-top: 0.4em;
+  }
+  & strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  & blockquote {
+    border-left: 3px solid var(--color-primary);
+    padding-left: 1em;
+    color: var(--color-ink);
+  }
+}
+
+/* Links */
+@utility link {
+  color: var(--color-link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+@utility link-reveal {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.45s var(--ease-out-expo);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Surfaces */
+@utility card {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-card);
+}
+
+/* Tones: put on a section to flip every semantic colour inside it */
+@utility theme-dark {
+  /* Framer-grade dark: near-black canvas, charcoal surfaces, hairline borders */
+  --color-canvas: #0c0d10;
+  --color-canvas-end: #0c0d10;
+  --color-surface: #141519;
+  --color-surface-2: #22242a;
+  --color-ink: #ffffff;
+  --color-copy: #b9bcc4;
+  --color-muted: #8b8f98;
+  --color-line: #24262c;
+  --color-line-strong: #34373f;
+  --color-link: #9ec4ff;
+  --color-primary: #2b6ae2; /* 4.9:1 with white text */
+  --color-primary-hover: #337afa;
+  --color-on-primary: #ffffff;
+  --color-primary-soft: #14223f;
+  --color-primary-ink: #9ec4ff;
+  --color-eyebrow: #8b8f98;
+  --color-success: #81c995;
+  --color-success-soft: #0f2a1a;
+  --color-danger: #f28b82;
+  --color-danger-soft: #3a1414;
+  --color-warning: #f9ab00;
+  --color-warning-soft: #3a2a08;
+  background: var(--color-canvas);
+  color: var(--color-copy);
+  color-scheme: dark;
+}
+@utility theme-brand {
+  /* Brand blue (#2b6ae2 = #337AFA deepened so white text passes AA 4.9:1) */
+  --color-canvas: #2b6ae2;
+  --color-surface: #2154bb;
+  --color-ink: #ffffff;
+  --color-copy: #ffffff;
+  --color-muted: #ffffff;
+  --color-line: color-mix(in oklab, #ffffff 25%, transparent);
+  --color-link: #ffffff;
+  --color-eyebrow: #ffffff;
+  --color-primary: #ffffff;
+  --color-primary-hover: color-mix(in oklab, #ffffff 88%, #2b6ae2);
+  --color-on-primary: #2154bb;
+  --color-ring: #ffffff;
+  background: var(--color-canvas);
+  color: var(--color-copy);
+}
+
+/* Helpers */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+/* Grow a small icon button's tap area to 44×44 without changing its look */
+@utility hit-area {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Hero headline highlights: marker sweep and hand-drawn strokes (transform / stroke only) */
+@keyframes hl-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes hl-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- How it works demo: phone micro-animations (transform / opacity / clip only) ---------- */
+@keyframes type-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes tap-press {
+  0% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  55% {
+    transform: scale(0.82);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes tap-ring {
+  /* invisible until the tap, so nothing sits on the button beforehand */
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  10% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+@keyframes btn-press {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.95);
+  }
+}
+@keyframes star-pop {
+  from {
+    opacity: 0.15;
+    transform: scale(0.4) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Section headline marker that sweeps in as it scrolls into view (CSS scroll-driven; static fallback) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hl-scroll {
+      animation: hl-in linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sweep-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+/* pops in, holds, fades out within one loop (used with duration = the loop length) */
+@keyframes live-pop {
+  0%,
+  28% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  36%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+/* two stacked values, slides to the second (rating 4.6 → 4.7) */
+@keyframes tick-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+@keyframes nudge-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+/* ---------- Dashboard demo: live numbers and charts (transform / opacity only) ---------- */
+/* chart columns grow up on first view (to the element's own scale) */
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+/* a changed number rolls up into place */
+@keyframes roll-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* "+1" rises and fades */
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+/* a new square in the star grid */
+@keyframes wipe-x {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes sq-pop {
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(48px) rotate(10deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes drop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes blink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.15;
+  }
+}
+
+/* Logo liquid wave (layout/logo.tsx): each letter drains and refills from the bottom on its turn.
+   The clip box slides down while the glyph inside counter-slides, so only the fill line moves. */
+@keyframes logo-fill {
+  0%,
+  8% {
+    transform: translateY(0);
+  }
+  14% {
+    transform: translateY(100%);
+  }
+  30%,
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes logo-fill-in {
+  0%,
+  8% {
+    transform: translateY(0);
+  }
+  14% {
+    transform: translateY(-100%);
+  }
+  30%,
+  100% {
+    transform: translateY(0);
+  }
+}
+/* The wave plays once on load and again on hover (never on a loop: 40+ clipped layers animating
+   forever cost ~7 ms of style work per frame and made scrolling janky). Hover swaps to an identical
+   keyframe name so the browser restarts it. */
+@keyframes logo-fill-b {
+  0%,
+  8% {
+    transform: translateY(0);
+  }
+  14% {
+    transform: translateY(100%);
+  }
+  30%,
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes logo-fill-in-b {
+  0%,
+  8% {
+    transform: translateY(0);
+  }
+  14% {
+    transform: translateY(-100%);
+  }
+  30%,
+  100% {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo-fill {
+    animation: logo-fill 3.2s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--logo-d, 0s) * 0.5) 1 both;
+  }
+  .logo-fill-in {
+    animation: logo-fill-in 3.2s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--logo-d, 0s) * 0.5) 1 both;
+  }
+  .logo-still .logo-fill,
+  .logo-still .logo-fill-in {
+    animation: none;
+  }
+  :is(a, button, .logo):hover .logo .logo-fill,
+  .logo:hover .logo-fill {
+    animation-name: logo-fill-b;
+  }
+  :is(a, button, .logo):hover .logo .logo-fill-in,
+  .logo:hover .logo-fill-in {
+    animation-name: logo-fill-in-b;
+  }
+}

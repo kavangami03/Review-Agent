@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#ffffff"/>
+  <g transform="translate(6.5 5) scale(0.432)">
+    <path fill="#3b7df2" fill-rule="evenodd" d="M0 100 L45 0 L73 0 L118 100 L94 100 L84 76 L34 76 L24 100 Z M59 37 L62.6 47 L73.3 47.4 L64.9 53.9 L67.8 64.1 L59 58.2 L50.2 64.1 L53.1 53.9 L44.7 47.4 L55.4 47 Z"/>
+    <path fill="#f7b708" d="M59 37 L62.6 47 L73.3 47.4 L64.9 53.9 L67.8 64.1 L59 58.2 L50.2 64.1 L53.1 53.9 L44.7 47.4 L55.4 47 Z"/>
+  </g>
+  <rect x="0" y="56" width="16" height="8" fill="#3b7df2"/>
+  <rect x="16" y="56" width="16" height="8" fill="#e5483a"/>
+  <rect x="32" y="56" width="16" height="8" fill="#f7b708"/>
+  <rect x="48" y="56" width="16" height="8" fill="#2e9e55"/>
+</svg>
