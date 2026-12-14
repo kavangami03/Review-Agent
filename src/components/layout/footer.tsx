@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUp, MessageSquareReply, MousePointerClick, QrCode, Star } from "lucide-react";
+import { MessageSquareReply, MousePointerClick, QrCode, Star } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { site } from "@/config/site";
 import { demoHref } from "@/content/home";
@@ -133,20 +133,57 @@ export function Footer() {
           </span>
         </div>
 
-        {/* legal line */}
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-6 text-[0.875rem] text-muted max-bp768:text-[1rem]">
-          <p>
-            © <CurrentYear /> {site.name}. Google is a trademark of Google LLC. We are not
-            affiliated with Google.
-          </p>
-          <a
-            href="#main"
-            className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink hover:text-primary-ink"
-          >
-            Back to top <ArrowUp className="size-4" />
-          </a>
+        {/* legal line: copyright and Google note left; policies and makers right */}
+        <div className="flex items-center justify-between gap-x-10 gap-y-4 py-6 text-[0.875rem] text-muted max-bp1500:flex-col max-bp1500:items-start max-bp768:text-[1rem]">
+          <div className="leading-relaxed">
+            <p>
+              © <CurrentYear /> {site.name} by {site.company.brand.label}. All rights reserved.
+            </p>
+            <p>Google is a trademark of Google LLC. We are not affiliated with Google.</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 max-bp768:flex-col max-bp768:items-start">
+            <nav aria-label="Legal" className="flex flex-wrap gap-x-5">
+              {site.legal.map((l) => (
+                <Credit key={l.href} {...l} />
+              ))}
+            </nav>
+            <Rule />
+            <p className="flex flex-wrap items-center gap-x-1.5">
+              by <Credit {...site.company.brand} strong />
+              <span aria-hidden className="px-1">
+                ·
+              </span>
+              <Credit {...site.company.parent} />
+            </p>
+            <Rule />
+            <p className="flex flex-wrap items-center gap-x-1.5">
+              Design &amp; Develop by <Credit {...site.company.studio} strong />
+            </p>
+          </div>
         </div>
       </Entry>
     </footer>
   );
+}
+
+/** An outside link in the legal line (opens in a new tab). */
+function Credit({ label, href, strong }: { label: string; href: string; strong?: boolean }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener"
+      className={cn(
+        "inline-flex min-h-11 items-center transition-colors hover:text-primary-ink",
+        strong && "font-semibold text-ink",
+      )}
+    >
+      {label}
+    </a>
+  );
+}
+
+/** Thin divider between the groups of the legal line (hidden once they stack). */
+function Rule() {
+  return <span aria-hidden className="h-4 w-px bg-line-strong max-bp768:hidden" />;
 }

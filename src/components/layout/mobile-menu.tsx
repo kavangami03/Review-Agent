@@ -113,6 +113,15 @@ export function MobileMenu() {
                   >
                     {site.cta.label}
                   </Button>
+                  <Button
+                    href={site.app.href}
+                    variant="outline"
+                    size="lg"
+                    onClick={() => setOpen(false)}
+                    className="mt-3 w-full"
+                  >
+                    {site.app.label}
+                  </Button>
                 </nav>
               </m.div>
             )}

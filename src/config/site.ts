@@ -17,8 +17,14 @@ export type SiteConfig = {
   locale: string;
   contact: { phone?: string; email?: string; address?: string };
   socials: NavItem[];
+  /** Who makes it: the product brand, its parent company and the build studio (footer credits). */
+  company: { brand: NavItem; parent: NavItem; studio: NavItem };
+  /** Legal pages (the SuperMIA policies cover ReviewBoost). */
+  legal: NavItem[];
   nav: NavItem[];
   cta: NavItem;
+  /** The ReviewBoost web app: log in or create an account. */
+  app: NavItem;
   /** Static routes for sitemap.xml (dynamic routes add their own entries). */
   routes: string[];
 };
@@ -37,6 +43,15 @@ export const site: SiteConfig = {
     address: "",
   },
   socials: [],
+  company: {
+    brand: { label: "SuperMIA", href: "https://supermia.ai/" },
+    parent: { label: "Botfinity Inc.", href: "https://botfinity.ai/" },
+    studio: { label: "Softqube Technologies LLC", href: "https://softqubes.com/" },
+  },
+  legal: [
+    { label: "Privacy Policy", href: "https://supermia.ai/privacy-policy/" },
+    { label: "Terms and Conditions", href: "https://supermia.ai/terms/" },
+  ],
   nav: [
     { label: "How it works", href: "/#how-it-works" },
     { label: "Dashboard", href: "/#dashboard" },
@@ -46,5 +61,6 @@ export const site: SiteConfig = {
     { label: "FAQ", href: "/#faq" },
   ],
   cta: { label: "Book a demo", href: "mailto:hello@reviewboost.example?subject=Demo%20request" },
+  app: { label: "Log in / Sign up", href: "https://app.reviewboost.supermia.ai/" },
   routes: ["/"],
 };

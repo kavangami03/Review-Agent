@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 /**
  * Header: a square white bar floating under the top edge with the four-colour rule along its foot.
  * Logo left, section links in the middle (sliding hover tile + a colour marker for the section on
- * screen), demo button right. Once the page scrolls (SmartHeader sets data-scrolled) the bar
+ * screen), log in / sign up and demo buttons right. Once the page scrolls (SmartHeader sets data-scrolled) the bar
  * tightens and lifts with a shadow; it hides on scroll down and returns on scroll up. ≤1199px the
  * links move into the mobile menu.
  */
@@ -32,7 +32,10 @@ export function Header() {
           </nav>
         )}
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          <Button href={site.app.href} variant="outline" size="sm" className="max-bp576:hidden">
+            {site.app.label}
+          </Button>
           <Button href={site.cta.href} size="sm" arrow="right" className="max-bp576:hidden">
             {site.cta.label}
           </Button>
